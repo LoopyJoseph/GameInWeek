@@ -7,6 +7,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Components/BoxComponent.h"
 #include "StationaryTarget.h"
+#include "MovingTarget.h"
 #include "TargetSpawnArea.generated.h"
 
 UCLASS()
@@ -28,8 +29,11 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SpawnTarget();
 
+
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<AStationaryTarget> StationaryClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AMovingTarget> MovingClass;
 	UPROPERTY(EditAnywhere)
 	FString TargetType;
 	UPROPERTY(EditAnywhere)

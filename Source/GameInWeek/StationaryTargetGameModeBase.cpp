@@ -26,7 +26,7 @@ void AStationaryTargetGameModeBase::TimeUp()
 void AStationaryTargetGameModeBase::StartGame()
 {
 	GameInstanceRef->MovementDisabled = true;
-	GetWorld()->GetTimerManager().SetTimer(GameTimer, this, &AStationaryTargetGameModeBase::TimeUp, 60, false);//GameInstanceRef->GetDuration(), false);
+	GetWorld()->GetTimerManager().SetTimer(GameTimer, this, &AStationaryTargetGameModeBase::TimeUp, GameTime, false);//GameInstanceRef->GetDuration(), false);
 }
 
 float AStationaryTargetGameModeBase::GetGameTime()

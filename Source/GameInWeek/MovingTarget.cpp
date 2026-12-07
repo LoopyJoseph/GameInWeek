@@ -12,13 +12,14 @@ AMovingTarget::AMovingTarget()
 	PrimaryActorTick.bCanEverTick = true;
 	TargetMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Target Mesh"));
 	RootComponent = TargetMesh;
+	NewTarget();
 }
 
 // Called when the game starts or when spawned
 void AMovingTarget::BeginPlay()
 {
 	Super::BeginPlay();
-	GameModeRef = Cast<AStationaryTargetGameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
+	GameModeRef = Cast<AMovingTargetGameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
 	NewTarget();
 }
 

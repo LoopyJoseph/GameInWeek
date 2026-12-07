@@ -24,6 +24,14 @@ void AMenuPlayerController::BeginPlay()
 				MenuHUD->AddToViewport();
 			}
 		}
+		else if (GameInstanceRef->LastGameType == "Moving Target")
+		{
+			Super::BeginPlay();
+			MenuHUD = CreateWidget(this, MovingTargetClass);
+			if (MenuHUD != nullptr) {
+				MenuHUD->AddToViewport();
+			}
+		}
 		else
 		{
 			Super::BeginPlay();

@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "StationaryTargetGameModeBase.h"
+#include "MovingTargetGameModeBase.h"
 #include "MovingTarget.generated.h"
 
 UCLASS()
@@ -24,16 +25,16 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
+	UPROPERTY(EditAnywhere,BlueprintReadWrite)
+	FVector TargetLocation = FVector(1.0f,1.0f,1.0f);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float InterpSpeed = 1.0f;
 private:
 	UPROPERTY(VisibleAnywhere)
 	UStaticMeshComponent* TargetMesh;
 	UPROPERTY()
-	AStationaryTargetGameModeBase* GameModeRef;
-	UPROPERTY()
-	FVector TargetLocation;
-	UPROPERTY(EditAnywhere)
-	float InterpSpeed = 1.0f;
-	UFUNCTION()
+	AMovingTargetGameModeBase* GameModeRef;
+
+	UFUNCTION(BlueprintCallable)
 	void NewTarget();
 };

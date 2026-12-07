@@ -22,6 +22,10 @@ void UAimTrainerGameInstance::SaveGame()
 		SettingsFile << RecentStationaryTargetAccuracy << "\n";
 		SettingsFile << MaxStationaryTargetAccuracy << "\n";
 		SettingsFile << FlashOff << "\n";
+		SettingsFile << RecentMovingTargetScore << "\n";
+		SettingsFile << MaxMovingTargetScore << "\n";
+		SettingsFile << RecentMovingTargetAccuracy << "\n";
+		SettingsFile << MaxMovingTargetAccuracy << "\n";
 		/*SettingsFile << GameInstanceRef->GetRandomChance() << "\n";
 		SettingsFile << GameInstanceRef->GetDuration() << "\n";
 		SettingsFile << GameInstanceRef->GetMasterVolume() << "\n";
@@ -71,6 +75,10 @@ bool UAimTrainerGameInstance::OpenGame()
 	{
 		FlashOff = true;
 	}
+	RecentMovingTargetScore = stoi(settings[6]);
+	MaxMovingTargetScore = stoi(settings[7]);
+	RecentMovingTargetAccuracy = stof(settings[8]);
+	MaxMovingTargetAccuracy = stof(settings[9]);
 	
 	return true;
 }

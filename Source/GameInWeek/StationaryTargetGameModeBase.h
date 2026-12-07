@@ -31,6 +31,8 @@ public:
 	int TargetsHit = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	int ShotsFired = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float GameTime = 60.0f;
 	UPROPERTY()
 	UAimTrainerGameInstance* GameInstanceRef;
 };

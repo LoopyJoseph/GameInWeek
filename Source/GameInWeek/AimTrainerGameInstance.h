@@ -14,6 +14,7 @@ class GAMEINWEEK_API UAimTrainerGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 public:
+	//-----------------------------------------------------------------------
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	int RecentStationaryTargetScore = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
@@ -22,6 +23,16 @@ public:
 	float RecentStationaryTargetAccuracy = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	float MaxStationaryTargetAccuracy = 0;
+	//-----------------------------------------------------------------------
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int RecentMovingTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int MaxMovingTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float RecentMovingTargetAccuracy = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MaxMovingTargetAccuracy = 0;
+	//-----------------------------------------------------------------------
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	float AimSensitivity = 1;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)

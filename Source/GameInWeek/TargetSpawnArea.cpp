@@ -40,6 +40,13 @@ void ATargetSpawnArea::SpawnTarget()
 	{
 		AStationaryTarget* StationaryTarget = GetWorld()->SpawnActor<AStationaryTarget>(StationaryClass, UKismetMathLibrary::RandomPointInBoundingBox(spawnBox->Bounds.Origin,spawnBox->Bounds.BoxExtent), FRotator(0.0f, 0.0f, 0.0f));
 		StationaryTarget->SetOwner(this);
+
+	}
+	if (TargetType == "Moving")
+	{
+		AMovingTarget* MovingTarget = GetWorld()->SpawnActor<AMovingTarget>(MovingClass, UKismetMathLibrary::RandomPointInBoundingBox(spawnBox->Bounds.Origin, spawnBox->Bounds.BoxExtent), FRotator(0.0f, 0.0f, 0.0f));
+		MovingTarget->TargetLocation = UKismetMathLibrary::RandomPointInBoundingBox(spawnBox->Bounds.Origin, spawnBox->Bounds.BoxExtent);
+		MovingTarget->SetOwner(this);
 	}
 }
 
