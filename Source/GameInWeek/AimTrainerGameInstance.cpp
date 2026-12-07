@@ -1,0 +1,76 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "AimTrainerGameInstance.h"
+#include <fstream>
+#include <filesystem>
+#include <vector>
+
+void UAimTrainerGameInstance::SaveGame()
+{
+	if (Username != "")
+	{
+		std::string const SUsername = TCHAR_TO_UTF8(*Username);
+		std::string path = "C:/Aim Trainer/Usernames/" + SUsername + "/Settings";
+		std::string pathfile = "C:/Aim Trainer/Usernames/" + SUsername + "/Settings/settings.txt";
+		std::filesystem::create_directories(path);
+		std::fstream SettingsFile;
+		SettingsFile.open(pathfile, std::ios_base::out);
+		SettingsFile << TCHAR_TO_UTF8(*CrosshairString) << "\n";
+		SettingsFile << RecentStationaryTargetScore << "\n";
+		SettingsFile << MaxStationaryTargetScore << "\n";
+		SettingsFile << RecentStationaryTargetAccuracy << "\n";
+		SettingsFile << MaxStationaryTargetAccuracy << "\n";
+		SettingsFile << FlashOff << "\n";
+		/*SettingsFile << GameInstanceRef->GetRandomChance() << "\n";
+		SettingsFile << GameInstanceRef->GetDuration() << "\n";
+		SettingsFile << GameInstanceRef->GetMasterVolume() << "\n";
+		SettingsFile << GameInstanceRef->GetWeaponsVolume() << "\n";
+		SettingsFile << GameInstanceRef->GetUIVolume() << "\n";
+		SettingsFile << GameInstanceRef->GetImpactVolume() << "\n";
+		SettingsFile << GameInstanceRef->FlashOff << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->ForwardsKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->BackwardsKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->LeftKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->RightKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->JumpKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->FireKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->IronsightKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->FirstPersonKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->ThirdPersonKey.GetFName().ToString()) << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*GameInstanceRef->PawnToggleKey.GetFName().ToString()) << "\n";
+		SettingsFile << GameInstanceRef->DisableKeyHelp << "\n";*/
+		SettingsFile.close();
+	}
+}
+
+bool UAimTrainerGameInstance::OpenGame()
+{
+	std::string const SUsername = TCHAR_TO_UTF8(*Username);
+	if (Username == "") { return false; }
+	std::string pathfile = "C:/Aim Trainer/Usernames/" + SUsername + "/Settings/settings.txt";
+	if (!std::filesystem::exists(pathfile)) { return false; }
+	std::string myText;
+	std::vector<std::string> settings;
+	std::ifstream ReadFile(pathfile);
+	while (getline(ReadFile, myText))
+	{
+		settings.push_back(myText);
+	}
+	ReadFile.close();
+	CrosshairString = FString(settings[0].c_str());
+	RecentStationaryTargetScore = stoi(settings[1]);
+	MaxStationaryTargetScore = stoi(settings[2]);
+	RecentStationaryTargetAccuracy = stof(settings[3]);
+	MaxStationaryTargetAccuracy = stof(settings[4]);
+	if (stoi(settings[5]) == 0)
+	{
+		FlashOff = false;
+	}
+	else
+	{
+		FlashOff = true;
+	}
+	
+	return true;
+}

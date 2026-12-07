@@ -1,0 +1,45 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "TargetSpawnArea.h"
+#include "Components/BoxComponent.h"
+#include "Kismet/KismetMathLibrary.h"
+// Sets default values
+ATargetSpawnArea::ATargetSpawnArea()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+	ActorMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Actor Mesh"));
+	ActorMesh->SetupAttachment(RootComponent);
+
+	//Create Invisable CollisionBox
+	spawnBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Spawn Box"));
+	spawnBox->SetupAttachment(ActorMesh);
+	spawnBox->SetBoxExtent(FVector(200.0f, 200.0f, 120.0f));
+	spawnBox->SetRelativeLocation(FVector(0.0f, 0.0f, 0.0f));
+	//StationaryTarget->SetActorRelativeLocation(FVector(0.0f,0.0f,0.0f);
+}
+
+// Called when the game starts or when spawned
+void ATargetSpawnArea::BeginPlay()
+{
+	Super::BeginPlay();
+	SpawnTarget();
+}
+
+// Called every frame
+void ATargetSpawnArea::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+}
+
+void ATargetSpawnArea::SpawnTarget()
+{
+	if (TargetType == "Stationary")
+	{
+		AStationaryTarget* StationaryTarget = GetWorld()->SpawnActor<AStationaryTarget>(StationaryClass, UKismetMathLibrary::RandomPointInBoundingBox(spawnBox->Bounds.Origin,spawnBox->Bounds.BoxExtent), FRotator(0.0f, 0.0f, 0.0f));
+		StationaryTarget->SetOwner(this);
+	}
+}
+

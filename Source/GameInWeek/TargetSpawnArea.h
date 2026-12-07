@@ -1,0 +1,43 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Kismet/GameplayStatics.h"
+#include "Components/BoxComponent.h"
+#include "StationaryTarget.h"
+#include "TargetSpawnArea.generated.h"
+
+UCLASS()
+class GAMEINWEEK_API ATargetSpawnArea : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	// Sets default values for this actor's properties
+	ATargetSpawnArea();
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+
+public:	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+	UFUNCTION(BlueprintCallable)
+	void SpawnTarget();
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AStationaryTarget> StationaryClass;
+	UPROPERTY(EditAnywhere)
+	FString TargetType;
+	UPROPERTY(EditAnywhere)
+	UBoxComponent* spawnBox;
+
+private:
+	UPROPERTY(VisibleAnywhere)
+	UStaticMeshComponent* ActorMesh;
+
+
+};
