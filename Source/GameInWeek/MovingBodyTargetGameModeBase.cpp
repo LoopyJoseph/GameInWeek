@@ -19,6 +19,10 @@ void AMovingBodyTargetGameModeBase::TimeUp()
 		GameInstanceRef->MaxMovingBodyTargetScore = TargetsHit;
 		GameInstanceRef->MaxMovingBodyTargetAccuracy = Accuracy;
 	}
+	else if (TargetsHit == GameInstanceRef->MaxMovingBodyTargetScore && Accuracy > GameInstanceRef->MaxMovingBodyTargetAccuracy)
+	{
+		GameInstanceRef->MaxMovingBodyTargetAccuracy = Accuracy;
+	}
 	GameInstanceRef->SaveGame();
 	UGameplayStatics::OpenLevel(GetWorld(), "L_Start");
 }
