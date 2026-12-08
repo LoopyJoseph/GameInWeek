@@ -17,15 +17,28 @@ void UAimTrainerGameInstance::SaveGame()
 		std::fstream SettingsFile;
 		SettingsFile.open(pathfile, std::ios_base::out);
 		SettingsFile << TCHAR_TO_UTF8(*CrosshairString) << "\n";
+
 		SettingsFile << RecentStationaryTargetScore << "\n";
 		SettingsFile << MaxStationaryTargetScore << "\n";
 		SettingsFile << RecentStationaryTargetAccuracy << "\n";
 		SettingsFile << MaxStationaryTargetAccuracy << "\n";
+
 		SettingsFile << FlashOff << "\n";
+
 		SettingsFile << RecentMovingTargetScore << "\n";
 		SettingsFile << MaxMovingTargetScore << "\n";
 		SettingsFile << RecentMovingTargetAccuracy << "\n";
 		SettingsFile << MaxMovingTargetAccuracy << "\n";
+
+		SettingsFile << RecentStationaryBodyTargetScore << "\n";
+		SettingsFile << MaxStationaryBodyTargetScore << "\n";
+		SettingsFile << RecentStationaryBodyTargetAccuracy << "\n";
+		SettingsFile << MaxStationaryBodyTargetAccuracy << "\n";
+
+		SettingsFile << RecentMovingBodyTargetScore << "\n";
+		SettingsFile << MaxMovingBodyTargetScore << "\n";
+		SettingsFile << RecentMovingBodyTargetAccuracy << "\n";
+		SettingsFile << MaxMovingBodyTargetAccuracy << "\n";
 		/*SettingsFile << GameInstanceRef->GetRandomChance() << "\n";
 		SettingsFile << GameInstanceRef->GetDuration() << "\n";
 		SettingsFile << GameInstanceRef->GetMasterVolume() << "\n";
@@ -79,6 +92,16 @@ bool UAimTrainerGameInstance::OpenGame()
 	MaxMovingTargetScore = stoi(settings[7]);
 	RecentMovingTargetAccuracy = stof(settings[8]);
 	MaxMovingTargetAccuracy = stof(settings[9]);
+
+	RecentStationaryBodyTargetScore = stoi(settings[10]);
+	MaxStationaryBodyTargetScore = stoi(settings[11]);
+	RecentStationaryBodyTargetAccuracy = stof(settings[12]);
+	MaxStationaryBodyTargetAccuracy = stof(settings[13]);
+
+	RecentMovingBodyTargetScore = stoi(settings[14]);
+	MaxMovingBodyTargetScore = stoi(settings[15]);
+	RecentMovingBodyTargetAccuracy = stof(settings[16]);
+	MaxMovingBodyTargetAccuracy = stof(settings[17]);
 	
 	return true;
 }

@@ -34,6 +34,10 @@ public:
 	TSubclassOf<UUserWidget> StationaryTargetClass;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> MovingTargetClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> StaticBodyTargetClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> MovingBodyTargetClass;
 	UPROPERTY()
 	UUserWidget* MenuHUD;
 	UPROPERTY()

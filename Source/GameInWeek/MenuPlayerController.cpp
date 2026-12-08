@@ -32,6 +32,22 @@ void AMenuPlayerController::BeginPlay()
 				MenuHUD->AddToViewport();
 			}
 		}
+		else if (GameInstanceRef->LastGameType == "Static Body")
+		{
+			Super::BeginPlay();
+			MenuHUD = CreateWidget(this, StaticBodyTargetClass);
+			if (MenuHUD != nullptr) {
+				MenuHUD->AddToViewport();
+			}
+		}
+		else if (GameInstanceRef->LastGameType == "Moving Body")
+		{
+			Super::BeginPlay();
+			MenuHUD = CreateWidget(this, MovingBodyTargetClass);
+			if (MenuHUD != nullptr) {
+				MenuHUD->AddToViewport();
+			}
+		}
 		else
 		{
 			Super::BeginPlay();

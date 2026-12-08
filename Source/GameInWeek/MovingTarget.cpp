@@ -12,7 +12,6 @@ AMovingTarget::AMovingTarget()
 	PrimaryActorTick.bCanEverTick = true;
 	TargetMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Target Mesh"));
 	RootComponent = TargetMesh;
-	NewTarget();
 }
 
 // Called when the game starts or when spawned
@@ -20,7 +19,6 @@ void AMovingTarget::BeginPlay()
 {
 	Super::BeginPlay();
 	GameModeRef = Cast<AMovingTargetGameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
-	NewTarget();
 }
 
 float AMovingTarget::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)

@@ -8,6 +8,8 @@
 #include "Components/BoxComponent.h"
 #include "StationaryTarget.h"
 #include "MovingTarget.h"
+#include "StaticBodyTarget.h"
+#include "MovingBodyTarget.h"
 #include "TargetSpawnArea.generated.h"
 
 UCLASS()
@@ -34,6 +36,10 @@ public:
 	TSubclassOf<AStationaryTarget> StationaryClass;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<AMovingTarget> MovingClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AStaticBodyTarget> StaticBodyClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AMovingBodyTarget> MovingBodyClass;
 	UPROPERTY(EditAnywhere)
 	FString TargetType;
 	UPROPERTY(EditAnywhere)

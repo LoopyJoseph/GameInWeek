@@ -34,6 +34,24 @@ public:
 	float MaxMovingTargetAccuracy = 0;
 	//-----------------------------------------------------------------------
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int RecentStationaryBodyTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int MaxStationaryBodyTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float RecentStationaryBodyTargetAccuracy = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MaxStationaryBodyTargetAccuracy = 0;
+	//-----------------------------------------------------------------------
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int RecentMovingBodyTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int MaxMovingBodyTargetScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float RecentMovingBodyTargetAccuracy = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MaxMovingBodyTargetAccuracy = 0;
+	//-----------------------------------------------------------------------
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	float AimSensitivity = 1;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	FString Username = "";
