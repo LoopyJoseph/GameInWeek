@@ -19,6 +19,10 @@ void AStationaryTargetGameModeBase::TimeUp()
 		GameInstanceRef->MaxStationaryTargetScore = TargetsHit; 
 		GameInstanceRef->MaxStationaryTargetAccuracy = Accuracy;
 	}
+	else if (TargetsHit == GameInstanceRef->MaxStationaryTargetScore && Accuracy > GameInstanceRef->MaxStationaryTargetAccuracy)
+	{
+		GameInstanceRef->MaxStationaryTargetAccuracy = Accuracy;
+	}
 	GameInstanceRef->SaveGame();
 	UGameplayStatics::OpenLevel(GetWorld(), "L_Start");
 }
