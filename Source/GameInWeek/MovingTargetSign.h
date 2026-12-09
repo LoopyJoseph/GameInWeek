@@ -25,13 +25,20 @@ protected:
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-private:
-	UPROPERTY(VisibleAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FVector TargetLocation = FVector(1.0f, 1.0f, 1.0f);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float InterpSpeed = 1.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* Ring1Mesh;
-	UPROPERTY(VisibleAnywhere)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* Ring2Mesh;
-	UPROPERTY(VisibleAnywhere)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* Ring3Mesh;
+private:
+
 	UPROPERTY()
 	AMovingTargetSignGameModeBase* GameModeRef;
+	UFUNCTION(BlueprintCallable)
+	void NewTarget();
 };

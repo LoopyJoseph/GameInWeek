@@ -10,6 +10,8 @@
 #include "MovingTarget.h"
 #include "StaticBodyTarget.h"
 #include "MovingBodyTarget.h"
+#include "StaticTargetSign.h"
+#include "MovingTargetSign.h"
 #include "TargetSpawnArea.generated.h"
 
 UCLASS()
@@ -40,6 +42,10 @@ public:
 	TSubclassOf<AStaticBodyTarget> StaticBodyClass;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<AMovingBodyTarget> MovingBodyClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AStaticTargetSign> StationarySignClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AMovingTargetSign> MovingSignClass;
 	UPROPERTY(EditAnywhere)
 	FString TargetType;
 	UPROPERTY(EditAnywhere)

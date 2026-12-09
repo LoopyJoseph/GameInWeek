@@ -48,6 +48,22 @@ void AMenuPlayerController::BeginPlay()
 				MenuHUD->AddToViewport();
 			}
 		}
+		else if (GameInstanceRef->LastGameType == "Static Sign")
+		{
+			Super::BeginPlay();
+			MenuHUD = CreateWidget(this, StaticTargetSignClass);
+			if (MenuHUD != nullptr) {
+				MenuHUD->AddToViewport();
+			}
+		}
+		else if (GameInstanceRef->LastGameType == "Moving Sign")
+		{
+			Super::BeginPlay();
+			MenuHUD = CreateWidget(this, MovingTargetSignClass);
+			if (MenuHUD != nullptr) {
+				MenuHUD->AddToViewport();
+			}
+		}
 		else
 		{
 			Super::BeginPlay();
@@ -72,3 +88,60 @@ void AMenuPlayerController::ToggleNextUI(TSubclassOf<UUserWidget> NextUI)
 		MenuHUD->AddToViewport();
 	}
 }
+
+void AMenuPlayerController::SetMasterVolume(float Value)
+{
+	if (CanSound)
+	{
+		CanSound = false;
+		GetWorld()->GetTimerManager().SetTimer(SoundTimer, this, &AMenuPlayerController::NextUISound, SoundTime, false);
+		UGameplayStatics::PlaySound2D(GetWorld(), UISound);
+	}
+	GameInstanceRef->MasterVolume = Value;
+}
+
+void AMenuPlayerController::SetWeaponsVolume(float Value)
+{
+	if (CanSound)
+	{
+		CanSound = false;
+		GetWorld()->GetTimerManager().SetTimer(SoundTimer, this, &AMenuPlayerController::NextUISound, SoundTime, false);
+		UGameplayStatics::PlaySound2D(GetWorld(), UISound);
+	}
+	GameInstanceRef->WeaponsVolume = Value;
+}
+
+void AMenuPlayerController::SetUIVolume(float Value)
+{
+	if (CanSound)
+	{
+		CanSound = false;
+		GetWorld()->GetTimerManager().SetTimer(SoundTimer, this, &AMenuPlayerController::NextUISound, SoundTime, false);
+		UGameplayStatics::PlaySound2D(GetWorld(), UISound);
+	}
+	GameInstanceRef->UIVolume = Value;
+}
+
+void AMenuPlayerController::SetImpactVolume(float Value)
+{
+	if (CanSound)
+	{
+		CanSound = false;
+		GetWorld()->GetTimerManager().SetTimer(SoundTimer, this, &AMenuPlayerController::NextUISound, SoundTime, false);
+		UGameplayStatics::PlaySound2D(GetWorld(), UISound);
+	}
+	GameInstanceRef->ImpactVolume = Value;
+}
+
+void AMenuPlayerController::SetSensitivity(float Value)
+{
+	if (CanSound)
+	{
+		CanSound = false;
+		GetWorld()->GetTimerManager().SetTimer(SoundTimer, this, &AMenuPlayerController::NextUISound, SoundTime, false);
+		UGameplayStatics::PlaySound2D(GetWorld(), UISound);
+	}
+	GameInstanceRef->AimSensitivity = Value;
+}
+
+

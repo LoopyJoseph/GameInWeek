@@ -3,6 +3,8 @@
 
 #include "MovingTargetSign.h"
 #include "TargetSpawnArea.h"
+#include "Components/BoxComponent.h"
+#include "Kismet/KismetMathLibrary.h"
 // Sets default values
 AMovingTargetSign::AMovingTargetSign()
 {
@@ -20,7 +22,7 @@ AMovingTargetSign::AMovingTargetSign()
 void AMovingTargetSign::BeginPlay()
 {
 	Super::BeginPlay();
-	GameModeRef = Cast<AMovingBodyTargetGameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
+	GameModeRef = Cast<AMovingTargetSignGameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
 	
 }
 
@@ -41,5 +43,22 @@ void AMovingTargetSign::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	FVector TargetPositionVector = TargetLocation;
+	FVector PositionVector = GetActorLocation();
+
+	SetActorLocation(FMath::VInterpConstantTo(PositionVector, TargetPositionVector, DeltaTime, InterpSpeed));
+
+	if (PositionVector == TargetPositionVector)
+	{
+		NewTarget();
+	}
 }
 
+void AMovingTargetSign::NewTarget()
+{
+	ATargetSpawnArea* Spawner = Cast<ATargetSpawnArea>(GetOwner());
+	if (Spawner)
+	{
+		TargetLocation = UKismetMathLibrary::RandomPointInBoundingBox(Spawner->spawnBox->Bounds.Origin, Spawner->spawnBox->Bounds.BoxExtent);
+	}
+}

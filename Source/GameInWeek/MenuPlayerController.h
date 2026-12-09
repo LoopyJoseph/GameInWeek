@@ -38,6 +38,10 @@ public:
 	TSubclassOf<UUserWidget> StaticBodyTargetClass;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> MovingBodyTargetClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> StaticTargetSignClass;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> MovingTargetSignClass;
 	UPROPERTY()
 	UUserWidget* MenuHUD;
 	UPROPERTY()
@@ -45,8 +49,18 @@ public:
 	UPROPERTY(EditAnywhere)
 	USoundBase* UISound;
 	UPROPERTY(EditAnywhere)
-	float SoundTime = 0.1;
+	float SoundTime = 0.1f;
 	UFUNCTION(BlueprintCallable)
 	void ToggleNextUI(TSubclassOf<UUserWidget> NextUI);
+	UFUNCTION(BlueprintCallable)
+	void SetMasterVolume(float Value);
+	UFUNCTION(BlueprintCallable)
+	void SetWeaponsVolume(float Value);
+	UFUNCTION(BlueprintCallable)
+	void SetUIVolume(float Value);
+	UFUNCTION(BlueprintCallable)
+	void SetImpactVolume(float Value);
+	UFUNCTION(BlueprintCallable)
+	void SetSensitivity(float Value);
 
 };

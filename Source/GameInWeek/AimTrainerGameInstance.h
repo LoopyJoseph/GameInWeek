@@ -52,13 +52,41 @@ public:
 	float MaxMovingBodyTargetAccuracy = 0;
 	//-----------------------------------------------------------------------
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	float AimSensitivity = 1;
+	int RecentStationaryTargetSignScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int MaxStationaryTargetSignScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float RecentStationaryTargetSignAccuracy = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MaxStationaryTargetSignAccuracy = 0;
+	//-----------------------------------------------------------------------
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int RecentMovingTargetSignScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int MaxMovingTargetSignScore = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float RecentMovingTargetSignAccuracy = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MaxMovingTargetSignAccuracy = 0;
+	//-----------------------------------------------------------------------
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float AimSensitivity = 1.0f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float MasterVolume = 100.0f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float WeaponsVolume = 100.0f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float UIVolume = 100.0f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float ImpactVolume = 100.0f;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	FString Username = "";
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	FString CrosshairString = "";
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	FString LastGameType = "";
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FString ScreenResolution = "1920x1080";
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	bool PlayingGame = false;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)

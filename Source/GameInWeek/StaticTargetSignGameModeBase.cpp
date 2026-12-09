@@ -13,12 +13,16 @@ void AStaticTargetSignGameModeBase::BeginPlay()
 
 void AStaticTargetSignGameModeBase::TimeUp()
 {
-	GameInstanceRef->RecentStationaryTargetScore = TargetsHit;
+	GameInstanceRef->RecentStationaryTargetSignScore = Score;
 	float Accuracy = TargetsHit / (ShotsFired * 1.0f);
-	GameInstanceRef->RecentStationaryTargetAccuracy = Accuracy;
-	if (TargetsHit > GameInstanceRef->MaxStationaryTargetScore) {
-		GameInstanceRef->MaxStationaryTargetScore = TargetsHit;
-		GameInstanceRef->MaxStationaryTargetAccuracy = Accuracy;
+	GameInstanceRef->RecentStationaryTargetSignAccuracy = Accuracy;
+	if (Score > GameInstanceRef->MaxStationaryTargetSignScore) {
+		GameInstanceRef->MaxStationaryTargetSignScore = Score;
+		GameInstanceRef->MaxStationaryTargetSignAccuracy = Accuracy;
+	}
+	else if (Score == GameInstanceRef->MaxStationaryTargetSignScore && Accuracy > GameInstanceRef->MaxStationaryTargetSignAccuracy)
+	{
+		GameInstanceRef->MaxStationaryTargetSignAccuracy = Accuracy;
 	}
 	GameInstanceRef->SaveGame();
 	UGameplayStatics::OpenLevel(GetWorld(), "L_Start");

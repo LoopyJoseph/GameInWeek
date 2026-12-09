@@ -39,6 +39,24 @@ void UAimTrainerGameInstance::SaveGame()
 		SettingsFile << MaxMovingBodyTargetScore << "\n";
 		SettingsFile << RecentMovingBodyTargetAccuracy << "\n";
 		SettingsFile << MaxMovingBodyTargetAccuracy << "\n";
+
+		SettingsFile << RecentStationaryTargetSignScore << "\n";
+		SettingsFile << MaxStationaryTargetSignScore << "\n";
+		SettingsFile << RecentStationaryTargetSignAccuracy << "\n";
+		SettingsFile << MaxStationaryTargetSignAccuracy << "\n";
+
+		SettingsFile << RecentMovingTargetSignScore << "\n";
+		SettingsFile << MaxMovingTargetSignScore << "\n";
+		SettingsFile << RecentMovingTargetSignAccuracy << "\n";
+		SettingsFile << MaxMovingTargetSignAccuracy << "\n";
+
+		SettingsFile << MasterVolume << "\n";
+		SettingsFile << WeaponsVolume << "\n";
+		SettingsFile << UIVolume << "\n";
+		SettingsFile << ImpactVolume << "\n";
+
+		SettingsFile << AimSensitivity << "\n";
+		SettingsFile << TCHAR_TO_UTF8(*ScreenResolution) << "\n";
 		/*SettingsFile << GameInstanceRef->GetRandomChance() << "\n";
 		SettingsFile << GameInstanceRef->GetDuration() << "\n";
 		SettingsFile << GameInstanceRef->GetMasterVolume() << "\n";
@@ -103,5 +121,23 @@ bool UAimTrainerGameInstance::OpenGame()
 	RecentMovingBodyTargetAccuracy = stof(settings[16]);
 	MaxMovingBodyTargetAccuracy = stof(settings[17]);
 	
+	RecentStationaryTargetSignScore = stoi(settings[18]);
+	MaxStationaryTargetSignScore = stoi(settings[19]);
+	RecentStationaryTargetSignAccuracy = stof(settings[20]);
+	MaxStationaryTargetSignAccuracy = stof(settings[21]);
+
+	RecentMovingTargetSignScore = stoi(settings[22]);
+	MaxMovingTargetSignScore = stoi(settings[23]);
+	RecentMovingTargetSignAccuracy = stof(settings[24]);
+	MaxMovingTargetSignAccuracy = stof(settings[25]);
+
+	MasterVolume = stof(settings[26]);
+	WeaponsVolume = stof(settings[27]);
+	UIVolume = stof(settings[28]);
+	ImpactVolume = stof(settings[29]);
+
+	AimSensitivity = stof(settings[30]);
+	ScreenResolution = FString(settings[31].c_str());
+
 	return true;
 }
